@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products in {{ category_name }}</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section {
+            margin: 2rem 0;
+        }
+
+        .section__title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        /* Products Section */
+        .products {
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+
+        .products__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        .product__item {
+            background: #fff;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product__item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .product__img {
+            width: 100%; /* Ensures image takes up available width */
+            height: auto; /* Maintains aspect ratio */
+            max-width: 200px; /* Fixes maximum width */
+            max-height: 200px; /* Fixes maximum height */
+            object-fit: cover; /* Ensures the image fits within the defined dimensions */
+            border-radius: 8px; /* Optional: Adds rounded corners */
+            margin-bottom: 1rem;
+        }
+
+        .product__name {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #333;
+            margin: 0.5rem 0;
+        }
+
+        .product__price {
+            font-size: 1rem;
+            color: #e63946;
+            margin: 0.5rem 0;
+        }
+
+        .product__description {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .product__link {
+            display: inline-block;
+            background-color: #e63946;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .product__link:hover {
+            background-color: #d62828;
+        }
+    </style>
+</head>
+<body>
+    {% block content %}
+    <section class="products container section">
+        <h2 class="section__title" style="text-align: center;">Products in "{{ category_name }}"</h2>
+        <div class="products__grid">
+            {% for product in products %}
+            <div class="product__item">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product__img fixed-size" />
+                <h3 class="product__name">{{ product.name }}</h3>
+                <p class="product__price">Price: ${{ product.price }}</p>
+                <p class="product__description">{{ product.description|truncatewords:20 }}</p>
+                <a href="{% url 'product_detail' product.id %}" class="product__link">View Details</a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endblock %}
+</body>
+</html>

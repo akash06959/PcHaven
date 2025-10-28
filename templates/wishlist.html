@@ -1,0 +1,116 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <!--=============== CSS ===============-->
+    <link rel="stylesheet" href="{% static 'css/styles.css'%}" />
+
+    <title>PC HAVEN</title>
+  </head>
+  <body style="font-family: serif;">
+    <nav class="nav container">
+        <a href="{% url 'index' %}">
+          <img
+            class="nav__logo-img"
+            src="{% static 'img/pc-haven.png'' %}"
+            alt="website logo"
+          />
+        </a>
+        <div class="nav__menu" id="nav-menu">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a href="{% url 'index' %}" class="nav__link">Home</a>
+            </li>
+            <li class="nav__item">
+              <a href="{% url 'user_product_list' %}" class="nav__link">Shop</a>
+            </li>
+            <!--Account Deleted-->
+            </li>
+            <li class="nav__item">
+              <a href="{% url 'custom_pc' %}" class="nav__link">Custom PC</a>
+            </li>
+            <li class="nav__item">
+              <a href="login-register.html" class="nav__link">About Us</a>
+            </li>
+          </ul>
+          <!--Deleted-->
+        </div>
+          {% if user.is_authenticated %}
+          <div class="nav__user"></div>
+          <li class="nav__item">
+            <a href="{% url 'my_orders' %}" class="nav__link"> My Orders
+            </a>
+          </li>
+          <li class="nav__item">
+            <a href="{% url 'my_account' %}" class="nav__link"> My Account
+            </a>
+          </li>
+           <!-- wishliat delelted -->
+            </a>
+            <a href="{% url 'cart' %}" class="header__action-btn" title="Cart">
+              <img src="{% static 'img/icon-cart.png' %}" alt="" />
+              <!--span class="count"></span-->
+            </a>
+          </div>
+    
+            <a href="{% url 'logout' %}" class="header__action-btn" title="Logout">
+              <img src="{% static 'img/logout.png' %}" alt="" class="showcase__img" style="width: 100px; height: 100px; margin-right: 100px;" />
+            </a>
+            
+
+          {% else %}
+          <a href="{% url 'login' %}" class="header__action-btn" title="Login/Sign up">
+            <img src="{% static 'img/login.png' %}" alt="" class="showcase__img" style="width: 100px; height: 100px; margin-right: 100px;" />
+        </a>
+          {% endif %}
+        </div>
+      </nav>
+    </header>
+
+    <body>
+        <h1>Your Wishlist</h1>
+        
+        {% if wishlist_items %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Product Name</th>
+                        <th>Details</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in wishlist_items %}
+                        <tr>
+                            <td>
+                                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" style="width: 100px; height: auto;">
+                            </td>
+                            <td>
+                                <a href="{% url 'product_detail' item.product.id %}">{{ item.product.name }}</a>
+                            </td>
+                            <td>
+                                {{ item.product.description|truncatewords:20 }} <!-- Assuming there's a description field -->
+                            </td>
+                            <td>
+                                <form action="{% url 'remove_from_wishlist' item.id %}" method="post">
+                                    {% csrf_token %}
+                                    <button type="submit">Remove</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Your wishlist is empty.</p>
+        {% endif %}
+    </body>
+</html>

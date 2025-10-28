@@ -1,0 +1,162 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <!--=============== CSS ===============-->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+    <title>PC HAVEN</title>
+  </head>
+  <body style="font-family: serif;">
+    <nav class="nav container">
+      <a href="{% url 'index' %}">
+        <img
+          class="nav__logo-img"
+          src="{% static 'img/pc-haven.png' %}"
+          alt="website logo"
+        />
+      </a>
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a href="{% url 'index' %}" class="nav__link">Home</a>
+          </li>
+          <li class="nav__item">
+            <a href="{% url 'user_product_list' %}" class="nav__link">Shop</a>
+          </li>
+          <li class="nav__item">
+            <a href="{% url 'custom_pc' %}" class="nav__link">Custom PC</a>
+          </li>
+          <li class="nav__item">
+            <a href="" class="nav__link">About Us</a>
+          </li>
+        </ul>
+        {% if user.is_authenticated %}
+        <div class="nav__user">
+          <li class="nav__item">
+            <a href="{% url 'my_orders' %}" class="nav__link"> My Orders </a>
+          </li>
+          <li class="nav__item">
+            <a href="{% url 'my_account' %}" class="nav__link"> My Account </a>
+          </li>
+          <a href="{% url 'cart' %}" class="header__action-btn" title="Cart">
+            <img src="{% static 'img/icon-cart.png' %}" alt="" />
+            <!--span class="count"></span-->
+          </a>
+          <a href="{% url 'logout' %}" class="header__action-btn" title="Logout">
+            <img
+              src="{% static 'img/logout.png' %}"
+              alt=""
+              class="showcase__img"
+              style="width: 100px; height: 100px; margin-right: 100px;"
+            />
+          </a>
+        </div>
+        {% else %}
+        <a
+          href="{% url 'login' %}"
+          class="header__action-btn"
+          title="Login/Sign up"
+        >
+          <img
+            src="{% static 'img/login.png' %}"
+            alt=""
+            class="showcase__img"
+            style="width: 100px; height: 100px; margin-right: 100px;"
+          />
+        </a>
+        {% endif %}
+      </div>
+    </nav>
+
+    <!--=============== DETAILS ===============-->
+    <main class="main">
+      <section class="details section--lg">
+        <div
+          style="
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: rgb(245, 243, 243);
+            border: 1px solid #0e0e0e;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            color: rgb(7, 0, 0);
+          "
+        >
+          <div class="details__container container grid">
+            <div class="details__group">
+              <img
+                src="{{ product.image.url }}"
+                alt="{{ product.name }}"
+                class="details__img"
+              />
+            </div>
+            <div class="details__group">
+              <h3 class="details__title">{{ product.name }}</h3>
+              <p class="details__brand">Brand: <span>{{ product.brand }}</span></p>
+              <div class="details__price flex">
+                <span class="new__price">${{ product.price }}</span>
+                {% if product.old_price %}
+                <span class="old__price">${{ product.old_price }}</span>
+                {% endif %}
+              </div>
+              <p class="short__description">{{ product.description }}</p>
+              <div class="details__action">
+                {% if user.is_authenticated %}
+                <form action="{% url 'update_cart_item_quantity' product.id %}" method="post">
+                  {% csrf_token %}
+                  <input type="number" class="quantity" name="quantity" value="1" min="1" max="{{ product.stock_quantity }}">
+                  <button type="submit">Update Quantity</button>
+                </form>
+                
+                <a
+                  href="{% url 'add_to_cart' product.id %}"
+                  class="btn btn--sm"
+                  style="background-color: red; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px;"
+                >
+                  Add to Cart
+                </a>
+                {% else %}
+                <p style="color: red; font-weight: bold; margin-bottom: 10px;">
+                  Please <a href="{% url 'login' %}" style="color: blue;">log in</a>
+                  to add items to your cart.
+                </p>
+                {% endif %}
+              </div>
+              <ul class="details__meta">
+                <li class="meta__list flex"><span>SKU:</span> {{ product.sku }}</li>
+                <li class="meta__list flex"><span>Tags:</span> {{ product.tags }}</li>
+                <li class="meta__list flex">
+                  <span>Availability:</span>
+                  {% if product.stock_quantity > 0 %}
+                  <span>In Stock</span>
+                  {% else %}
+                  <span>Out of Stock</span>
+                  {% endif %}
+                </li>
+              </ul>
+              <div>
+                <a
+                  href="{% url 'user_product_list' %}"
+                  class="btn btn-back"
+                  style="color: white;"
+                  >Back to Product List</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!--=============== FOOTER ===============-->
+    <footer class="footer">
+      <!-- Add footer content -->
+    </footer>
+  </body>
+</html>

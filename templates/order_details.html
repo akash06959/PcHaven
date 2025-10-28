@@ -1,0 +1,128 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <!--=============== CSS ===============-->
+    <link rel="stylesheet" href="{% static 'css/styles.css'%}" />
+
+    <title>PC HAVEN</title>
+  </head>
+  <body style="font-family: serif;">
+    <nav class="nav container">
+        <a href="{% url 'index' %}">
+          <img
+            class="nav__logo-img"
+            src="{% static 'img/pc-haven.png'' %}"
+            alt="website logo"
+          />
+        </a>
+        <div class="nav__menu" id="nav-menu">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a href="{% url 'index' %}" class="nav__link">Home</a>
+            </li>
+            <li class="nav__item">
+              <a href="{% url 'user_product_list' %}" class="nav__link">Shop</a>
+            </li>
+            <!--Account Deleted-->
+            </li>
+            <li class="nav__item">
+              <a href="{% url 'custom_pc' %}" class="nav__link">Custom PC</a>
+            </li>
+            <li class="nav__item">
+              <a href="login-register.html" class="nav__link">About Us</a>
+            </li>
+          </ul>
+          <!--Deleted-->
+        </div>
+          {% if user.is_authenticated %}
+          <div class="nav__user"></div>
+          <li class="nav__item">
+            <a href="{% url 'my_orders' %}" class="nav__link"> My Orders
+            </a>
+          </li>
+          <li class="nav__item">
+            <a href="{% url 'my_account' %}" class="nav__link"> My Account
+            </a>
+          </li>
+           <!-- wishliat delelted -->
+            </a>
+            <a href="{% url 'cart' %}" class="header__action-btn" title="Cart">
+              <img src="{% static 'img/icon-cart.png' %}" alt="" />
+              <!--span class="count"></span-->
+            </a>
+          </div>
+    
+            <a href="{% url 'logout' %}" class="header__action-btn" title="Logout">
+              <img src="{% static 'img/logout.png' %}" alt="" class="showcase__img" style="width: 100px; height: 100px; margin-right: 100px;" />
+            </a>
+            
+
+          {% else %}
+          <a href="{% url 'login' %}" class="header__action-btn" title="Login/Sign up">
+            <img src="{% static 'img/login.png' %}" alt="" class="showcase__img" style="width: 100px; height: 100px; margin-right: 100px;" />
+        </a>
+          {% endif %}
+        </div>
+      </nav>
+    </header>
+
+    <body>
+      
+
+      <div style="
+          max-width: 800px; /* Maximum width of the container */
+          margin: 0 auto; /* Center the container */
+          border: 1px solid #ccc; /* Light gray border */
+          border-radius: 8px; /* Rounded corners */
+          padding: 20px; /* Space inside the box */
+          background-color: #f9f9f9; /* Light background color */
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+      ">
+       <h1 style="
+       text-align: center; /* Center the text */
+       margin-bottom: 20px; /* Space below the title */
+   ">Order Details</h1>
+      
+          <table style="width: 100%; border-collapse: collapse;">
+              <tr>
+                  <td style="padding: 10px; border-bottom: 1px solid #ccc;"><strong>Order ID:</strong> {{ order.id }}</td>
+              </tr>
+              <tr>
+                  <td style="padding: 10px; border-bottom: 1px solid #ccc;"><strong>Order Total:</strong> ${{ order.total_price }}</td>
+              </tr>
+              <tr>
+                  <td style="padding: 10px; border-bottom: 1px solid #ccc;"><strong>Status:</strong> {{ order.status }}</td>
+              </tr>
+              <tr>
+                  <td style="padding: 10px; border-bottom: 1px solid #ccc;"><strong>Payment Method:</strong> {{ order.payment_method }}</td>
+              </tr>
+              <tr>
+                  <td style="padding: 10px; border-bottom: 1px solid #ccc;"><strong>Created At:</strong> {{ order.created_at }}</td>
+              </tr>
+          </table>
+  
+          
+              {% for item in order.cart.items.all %}
+                  <li>
+                      <strong>{{ item.product.name }}</strong><br>
+                      Quantity: {{ item.quantity }}<br>
+                      Price per Item: ${{ item.product.price }}<br>
+                      Total Price: ${{ item.get_total_price }}
+                  </li>
+              {% endfor %}
+          </ul>
+   <br>
+          <a href="{% url 'view_orders' %}" class="btn btn-primary">Back to Orders</a>
+      </div>
+  
+      
+  </body>
+</html>
