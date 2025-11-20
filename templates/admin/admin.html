@@ -1,0 +1,139 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PC HAVEN Admin Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        .navbar {
+            background-color: #343a40;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+        .logo {
+            max-width: 120px;
+        }
+        .sidebar {
+            background-color: #343a40;
+            color: white;
+            min-width: 250px;
+            height: calc(100vh - 50px);
+            padding: 15px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            position: fixed;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar ul li {
+            margin: 20px 0;
+        }
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        .sidebar ul li a:hover {
+            background-color: #495057;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .sidebar ul li a .nav-icon {
+            margin-right: 10px;
+        }
+        .content-wrapper {
+            margin-left: 260px;
+            padding: 20px;
+        }
+        footer {
+            margin-top: auto;
+            background-color: #343a40;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+        .dashboard-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .dashboard-card h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #343a40;
+        }
+        .dashboard-card p {
+            margin: 5px 0;
+            color: #6c757d;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="navbar">
+            <a href="{% url 'admin_dashboard' %}" class="navbar-brand">PC HAVEN Dashboard</a>
+            <div>
+                <a href="{% url 'logout' %}">Logout</a>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <h4>PC HAVEN</h4>
+            <ul>
+                <li><a href="{% url 'admin_dashboard' %}"><span class="nav-icon">🏠</span> Dashboard</a></li>
+                <li><a href="{% url 'add_product' %}"><span class="nav-icon">➕</span> Add Products</a></li>
+                <li><a href="{% url 'product_list' %}"><span class="nav-icon">📦</span> View Products</a></li>
+                <li><a href="{% url 'user_list' %}"><span class="nav-icon">👥</span> Customer Details</a></li>
+                <li><a href="{% url 'manage_orders' %}"><span class="nav-icon">🛒</span> Orders List</a></li>
+            </ul>
+        </div>
+
+        <div class="content-wrapper">
+            <h1>Welcome to PC HAVEN Admin Dashboard</h1>
+            <div class="dashboard-card">
+                <h3>Total Products</h3>
+                <p>{{ total_products }}</p> <!-- Dynamic total products -->
+            </div>
+            <div class="dashboard-card">
+                <h3>Orders Today</h3>
+                <p>{{ orders_today }}</p> <!-- Dynamic orders today -->
+            </div>
+        </div>
+        
+
+        <footer>
+            &copy; 2024 PC HAVEN. All rights reserved.
+        </footer>
+    </div>
+</body>
+</html>

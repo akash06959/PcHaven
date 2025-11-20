@@ -1,0 +1,90 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <!--=============== CSS ===============-->
+    <link rel="stylesheet" href="{% static 'css/styles.css'%}" />
+
+    <title>PC HAVEN</title>
+  </head>
+  <body style="font-family: serif;">
+    <nav class="nav container">
+        <a href="{% url 'index' %}">
+          <img
+            class="nav__logo-img"
+            src="{% static 'img/pc-haven.png'' %}"
+            alt="website logo"
+          />
+        </a>
+        <div class="nav__menu" id="nav-menu">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a href="{% url 'index' %}" class="nav__link">Home</a>
+            </li>
+            <li class="nav__item">
+              <a href="{% url 'user_product_list' %}" class="nav__link">Shop</a>
+            </li>
+            <!--Account Deleted-->
+            </li>
+            <li class="nav__item">
+              <a href="{% url 'custom_pc' %}" class="nav__link">Custom PC</a>
+            </li>
+            <li class="nav__item">
+              <a href="login-register.html" class="nav__link">About Us</a>
+            </li>
+          </ul>
+          <!--Deleted-->
+        </div>
+          {% if user.is_authenticated %}
+          <div class="nav__user"></div>
+          <li class="nav__item">
+            <a href="{% url 'my_orders' %}" class="nav__link"> My Orders
+            </a>
+          </li>
+          <li class="nav__item">
+            <a href="{% url 'my_account' %}" class="nav__link"> My Account
+            </a>
+          </li>
+           <!-- wishliat delelted -->
+            </a>
+            <a href="{% url 'cart' %}" class="header__action-btn" title="Cart">
+              <img src="{% static 'img/icon-cart.png' %}" alt="" />
+              <!--span class="count"></span-->
+            </a>
+          </div>
+    
+            <a href="{% url 'logout' %}" class="header__action-btn" title="Logout">
+              <img src="{% static 'img/logout.png' %}" alt="" class="showcase__img" style="width: 100px; height: 100px; margin-right: 100px;" />
+            </a>
+            
+
+          {% else %}
+          <a href="{% url 'login' %}" class="header__action-btn" title="Login/Sign up">
+            <img src="{% static 'img/login.png' %}" alt="" class="showcase__img" style="width: 100px; height: 100px; margin-right: 100px;" />
+        </a>
+          {% endif %}
+        </div>
+      </nav>
+    </header>
+
+    <body style="font-family: Arial, sans-serif; background-color: #f8f9fa; padding: 20px;">
+        <div style="max-width: 600px; margin: 20px auto; border: 1px solid #007bff; border-radius: 5px; background-color: #ffffff; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); padding: 20px;">
+            <h1 style="color: #28a745; text-align: center;">Payment Successful!</h1>
+            <p style="text-align: center;">Your payment has been successfully processed. Thank you for your purchase!</p>
+            
+            <!-- Links to return to Home page or View Orders -->
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="{% url 'index' %}" style="display: inline-block; padding: 10px 20px; margin-right: 10px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">Back to Home</a>
+                <a href="{% url 'view_orders' %}" style="display: inline-block; padding: 10px 20px; background-color: #6c757d; color: white; text-decoration: none; border-radius: 5px;">View My Orders</a>
+            </div>
+        </div>
+    </body>
+</html>
+

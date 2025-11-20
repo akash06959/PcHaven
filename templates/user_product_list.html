@@ -1,0 +1,92 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+    <title>PC HAVEN</title>
+</head>
+<body style="font-family: serif;">
+    <nav class="nav container">
+        <a href="{% url 'index' %}">
+            <img class="nav__logo-img" src="{% static 'img/pc-haven.png' %}" alt="website logo" />
+        </a>
+        <div class="nav__menu" id="nav-menu">
+            <ul class="nav__list">
+                <li class="nav__item"><a href="{% url 'index' %}" class="nav__link">Home</a></li>
+                <li class="nav__item"><a href="{% url 'user_product_list' %}" class="nav__link">Shop</a></li>
+                <li class="nav__item"><a href="{% url 'custom_pc' %}" class="nav__link">Custom PC</a></li>
+                <li class="nav__item"><a href="login-register.html" class="nav__link">About Us</a></li>
+            </ul>
+        </div>
+        {% if user.is_authenticated %}
+        <div class="nav__user"></div>
+        <li class="nav__item">
+          <a href="{% url 'my_orders' %}" class="nav__link"> My Orders
+          </a>
+        </li>
+        <li class="nav__item">
+          <a href="{% url 'my_account' %}" class="nav__link"> My Account
+          </a>
+        </li>
+        <div class="header__user-actions">
+          <!-- wishliat delelted -->
+          <a href="{% url 'cart' %}" class="header__action-btn" title="Cart">
+            <img src="{% static 'img/icon-cart.png' %}" alt="" />
+            <!--span class="count"></span-->
+          </a>
+        </div>
+  
+          <a href="{% url 'logout' %}" class="header__action-btn" title="Logout">
+            <img src="{% static 'img/logout.png' %}" alt="" class="showcase__img" style="width: 100px; height: 100px; margin-right: 100px;" />
+          </a>
+          
+
+        {% else %}
+        <a href="{% url 'login' %}" class="header__action-btn" title="Login/Sign up">
+          <img src="{% static 'img/login.png' %}" alt="" class="showcase__img" style="width: 100px; height: 100px; margin-right: 100px;" />
+      </a>
+        {% endif %}
+      </div>
+    </nav>
+  <br>
+  <br>
+    <h1>Product List</h1>
+    {% if products %}
+    <section class="products container section--lg">
+        <p class="total__products">We found <span>{{ products|length }}</span> items for you!</p>
+        <div class="products__container grid">
+            {% for product in products %}
+                <div class="product__item">
+                    <div class="product__banner" style="display: flex ; justify-content: center; align-items: center;">
+                        <a href="{% url 'product_detail' product.id %}" class="product__images">
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product__img default" style="width: 200px; height: 200px; object-fit: cover;" />
+                            <img src="{{ product.image_hover.url }}" alt="{{ product.name }}" class="product__img hover" style="width: 200px; height: 200px; object-fit: cover;" />
+                        </a>
+                        <div class="product__actions">
+                        </div>
+                       
+                    </div>
+                    <div class="product__content">
+                        <span class="product__category">{{ product.category }}</span>
+                        <a href="{% url 'product_detail' product.id %}">
+                            <h3 class="product__title">{{ product.name }}</h3>
+                        </a>
+                        <div class="product__price flex">
+                            <span class="new__price">${{ product.price }}</span>
+                            <span class="old__price">${{ product.old_price }}</span>
+                        </div>
+                        <a href="{% url 'add_to_cart' product.id %}" class="action__btn cart__btn">
+                            <img src="{% static 'img/cart.png' %}" style="width: 24px; height: 24px; vertical-align: middle;" alt="Add to Cart" />
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% else %}
+        <div class="empty-message">No products available.</div>
+    {% endif %}
+</body>
+</html>

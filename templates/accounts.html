@@ -1,0 +1,181 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--=============== FLATICON ===============-->
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.0.0/uicons-regular-straight/css/uicons-regular-straight.css" />
+
+    <!--=============== SWIPER CSS ===============-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!--=============== CSS ===============-->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+
+    <title>PC HAVEN - Account</title>
+</head>
+<body style="font-family: serif;">
+    <nav class="nav container">
+        <a href="{% url 'index' %}">
+            <img class="nav__logo-img" src="{% static 'img/pc-haven.png' %}" alt="website logo" />
+        </a>
+        <div class="nav__menu" id="nav-menu">
+            <ul class="nav__list">
+                <li class="nav__item"><a href="{% url 'index' %}" class="nav__link">Home</a></li>
+                <li class="nav__item"><a href="{% url 'shop' %}" class="nav__link">Shop</a></li>
+               <a href="{% url 'custom_pc' %}" class="nav__link">Custom PC</a>
+                <li class="nav__item"><a href="#" class="nav__link">About Us</a></li>
+            </ul>
+            <div class="header__search">
+                <input type="text" placeholder="Search For Items..." class="form__input" />
+                <button class="search__btn">
+                    <img src="{% static 'img/search.png' %}" alt="search icon" />
+                </button>
+            </div>
+        </div>
+        <div class="header__user-actions">
+            <a href="{% url 'wishlist' %}" class="header__action-btn" title="Wishlist">
+                <img src="{% static 'img/icon-heart.png' %}" alt="" />
+                <!--span class="count"></span-->
+            </a>
+            <a href="{% url 'cart' %}" class="header__action-btn" title="Cart">
+                <img src="{% static 'img/icon-cart.png' %}" alt="" />
+                <!--span class="count"></span-->
+            </a>
+            <a href="{% url 'login' %}" class="header__action-btn" title="Login/Sign up">
+                <img src="{% static 'img/icon-acc.png' %}" alt="" />
+            </a>
+        </div>
+    </nav>
+    
+        <!--=============== MAIN ===============-->
+        <main class="main">
+           <!--=============== Breadcrumb deleted===============-->
+    
+    <!--=============== ACCOUNTS ===============-->
+    <div class="account__content" style="display: flex; justify-content: flex-start; align-items: flex-start; height: 1000px; padding-top: 20px; background-color: black;">
+        <div class="account__panel active-panel" id="dashboard" style="text-align: center; background-color: white; width: 600px; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);">
+            <h2 style="margin: 0; padding-bottom: 10px; color: black;">Dashboard</h2> <!-- Title at the top of the container -->
+            <p style="color: black;">Welcome to your account dashboard!</p>
+    
+            <h2 style="margin: 20px 0 10px; color: black;">Welcome, {{ username }}!</h2> <!-- Title for the user -->
+                    <i class="fi fi-rs-settings-sliders"></i> Dashboard
+                </a>
+                <a href="#orders" class="account__tab" style="margin: 10px 0; text-decoration: none; color: black; display: block; width: 100%; padding: 10px; text-align: center;">
+                    <i class="fi fi-rs-shopping-bag"></i> Orders
+                </a>
+                <a href="#" class="account__tab" style="margin: 10px 0; text-decoration: none; color: black; display: block; width: 100%; padding: 10px; text-align: center;" onclick="showSection('updateProfileContent')">
+                    <i class="fi fi-rs-user"></i> Update Profile
+                </a>
+                <a href="#address" class="account__tab" style="margin: 10px 0; text-decoration: none; color: black; display: block; width: 100%; padding: 10px; text-align: center;">
+                    <i class="fi fi-rs-marker"></i> My Address
+                </a>
+                <a href="#" class="account__tab" style="margin: 10px 0; text-decoration: none; color: black; display: block; width: 100%; padding: 10px; text-align: center;" onclick="showSection('changePasswordContent')">
+                    <i class="fi fi-rs-settings-sliders"></i> Change Password
+                </a>
+                <a href="#" class="btn" style="margin: 10px 0; text-decoration: none; color: black; display: block; width: 100%; padding: 10px; text-align: center; line-height: 2;">Logout
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <div class="divider" style="margin: 400px 0;"></div></div>
+         <div class="divider" style="margin: 400px 0;"></div></div>    
+<!--=============== FOOTER ===============-->
+    <footer class="footer container">
+        <div class="footer__container grid">
+            <div class="footer__content">
+                <h4 class="footer__subtitle">Contact</h4>
+                <p class="footer__description">
+                    <span>Address:</span> Akash @ Marian College, Kutikaanam
+                </p>
+                <p class="footer__description">
+                    <span>Phone:</span> +123-456-7890
+                </p>
+                <p class="footer__description">
+                    <span>Hours:</span> 10:00 - 18:00, Mon - Sat
+                </p>
+                <div class="footer__social">
+                    <h4 class="footer__subtitle">Follow Me</h4>
+                    <div class="footer__links flex">
+                        <a href="#">
+                            <img
+                              src="{% static 'img/icon-facebook.svg' %}"
+                              alt=""
+                              class="footer__social-icon"
+                            />
+                        </a>
+                        <a href="#">
+                            <img
+                              src="{% static 'img/icon-twitter.svg' %}"
+                              alt=""
+                              class="footer__social-icon"
+                            />
+                        </a>
+                        <a href="#">
+                            <img
+                              src="{% static 'img/icon-instagram.svg' %}"
+                              alt=""
+                              class="footer__social-icon"
+                            />
+                        </a>
+                        <a href="#">
+                            <img
+                              src="{% static 'img/icon-pinterest.svg' %}"
+                              alt=""
+                              class="footer__social-icon"
+                            />
+                        </a>
+                        <a href="#">
+                            <img
+                              src="{% static 'img/icon-youtube.svg' %}"
+                              alt=""
+                              class="footer__social-icon"
+                            />
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__content">
+                <h3 class="footer__title">Address</h3>
+                <ul class="footer__links">
+                    <li><a href="#" class="footer__link">About Us</a></li>
+                    <li><a href="#" class="footer__link">Delivery Information</a></li>
+                    <li><a href="#" class="footer__link">Privacy Policy</a></li>
+                    <li><a href="#" class="footer__link">Terms & Conditions</a></li>
+                    <li><a href="#" class="footer__link">Contact Us</a></li>
+                    <li><a href="#" class="footer__link">Support Center</a></li>
+                </ul>
+            </div>
+            <div class="footer__content">
+                <h3 class="footer__title">My Account</h3>
+                <ul class="footer__links">
+                    <li><a href="#" class="footer__link">Sign In</a></li>
+                    <li><a href="#" class="footer__link">View Cart</a></li>
+                    <li><a href="#" class="footer__link">My Wishlist</a></li>
+                    <li><a href="#" class="footer__link">Track My Order</a></li>
+                    <li><a href="#" class="footer__link">Help</a></li>
+                    <li><a href="#" class="footer__link">Order</a></li>
+                </ul>
+            </div>
+            <div class="footer__content">
+                <h3 class="footer__title">Secured Payment Gateways</h3>
+                <img
+                  src="{% static 'img/payment-method.png' %}"
+                  alt=""
+                  class="payment__img"
+                />
+            </div>
+        </div>
+    </footer>
+
+    <!--=============== SWIPER JS ===============-->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!--=============== MAIN JS ===============-->
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
